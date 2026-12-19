@@ -244,12 +244,12 @@ export const achievements = [
  * `proof` names must match a project `name` above, or be a { label, href }.
  */
 export const freelance = {
-  badge: "Taking freelance projects · evenings & weekends",
+  badge: "Available for freelance projects",
   title: "Let's build something together",
   intro:
     "Have an idea for an app, a business that needs a website, or a product that needs an AI feature or proper tests? Alongside my full-time role, I take on a small number of freelance projects and treat each one like production work.",
   availability:
-    "I work on freelance projects in the evenings and on weekends, and take on only a few at a time so each one gets proper attention. Timelines are planned around that from the first conversation.",
+    "My schedule is flexible, so I can fit around your timeline and stay reachable while we work together. I take on only a few projects at a time so each one gets proper attention.",
   services: [
     {
       icon: "web",
@@ -352,7 +352,7 @@ export const freelance = {
     },
     {
       q: "How long will it take?",
-      a: "It depends on the size of the project. Because I work on freelance projects in the evenings and on weekends, I'll give you a realistic timeline up front and keep you posted if anything changes.",
+      a: "It depends on the size of the project. Once I understand what you need, I'll give you a realistic timeline up front and keep you posted if anything changes.",
     },
     {
       q: "Can you work on an app I already have?",

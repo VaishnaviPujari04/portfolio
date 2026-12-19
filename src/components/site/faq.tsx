@@ -45,7 +45,7 @@ const items: Accordion4Item[] = [
     title: "Do you take freelance projects?",
     content: (
       <>
-        Yes, in the evenings and on weekends, alongside my full-time role. I build websites and web
+        Yes, alongside my full-time role, and my schedule is flexible. I build websites and web
         apps, APIs, AI features and test suites. See{" "}
         <a className={linkClass} href="#freelance">
           how I work with clients
