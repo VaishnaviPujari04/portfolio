@@ -162,6 +162,18 @@ export function Hero() {
             />
           </div>
 
+          <a
+            className="group mt-4 inline-flex items-center gap-1.5 font-mono text-[13px] text-muted-foreground transition-colors hover:text-signal"
+            data-intro
+            href="#freelance"
+            style={{ opacity: 0 }}
+          >
+            <span className="text-signal">→</span> need something built?{" "}
+            <span className="text-foreground underline-offset-4 group-hover:text-signal group-hover:underline">
+              hire me for a freelance project
+            </span>
+          </a>
+
           <div
             className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px] text-muted-foreground"
             data-intro

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   title: "Vaishnavi Pujari · Software Developer",
   description:
-    "Software developer in Pune building REST APIs, full-stack apps and LLM features with TypeScript, Node.js, React and Python.",
+    "Software developer in Pune building REST APIs, full-stack apps and LLM features with TypeScript, Node.js, React and Python. Available for freelance projects.",
   keywords: [
     "Vaishnavi Pujari",
     "Software Developer",
@@ -30,6 +30,8 @@ export const metadata: Metadata = {
     "React",
     "TypeScript",
     "Pune",
+    "Freelance Developer",
+    "Freelance Web Developer Pune",
   ],
   authors: [{ name: "Vaishnavi Pujari" }],
   openGraph: {

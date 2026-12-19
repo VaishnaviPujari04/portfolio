@@ -41,6 +41,20 @@ const items: Accordion4Item[] = [
       "Yes. I write Cypress end-to-end tests at EzyEV and test APIs with Postman. I like knowing a feature works before it ships, not after.",
   },
   {
+    value: "freelance",
+    title: "Do you take freelance projects?",
+    content: (
+      <>
+        Yes, in the evenings and on weekends, alongside my full-time role. I build websites and web
+        apps, APIs, AI features and test suites. See{" "}
+        <a className={linkClass} href="#freelance">
+          how I work with clients
+        </a>
+        .
+      </>
+    ),
+  },
+  {
     value: "proof",
     title: "Where can I see your code and résumé?",
     content: (

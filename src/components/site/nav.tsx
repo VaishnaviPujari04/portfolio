@@ -2,6 +2,7 @@
 
 import {
   Briefcase,
+  Handshake,
   Code2,
   FileText,
   FolderGit2,
@@ -59,6 +60,14 @@ const paletteItems: CommandItem[] = [
     href: "/#guestbook",
     icon: <PenLine className="size-4" />,
     keywords: ["signature", "sign"],
+  },
+  {
+    id: "freelance",
+    label: "Hire me for a freelance project",
+    group: "Navigate",
+    href: "/#freelance",
+    icon: <Handshake className="size-4" />,
+    keywords: ["freelance", "hire", "project", "client", "website", "build"],
   },
   {
     id: "faq",

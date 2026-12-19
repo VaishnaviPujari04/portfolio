@@ -13,7 +13,7 @@ export const profile = {
   location: "Pune, Maharashtra, India",
   timezone: "Asia/Kolkata",
   tzLabel: "IST · UTC+5:30",
-  availability: "Open to full-time SDE roles",
+  availability: "Open to SDE roles & freelance projects",
   focus: "Backend APIs · Full-stack · LLM apps",
   email: "vaishnavipujari2712@gmail.com",
   resume: "/Vaishnavi_Pujari_Resume.pdf",
@@ -31,6 +31,7 @@ export const nav = [
   { id: "experience", label: "experience" },
   { id: "stack", label: "stack" },
   { id: "github", label: "github" },
+  { id: "freelance", label: "freelance" },
   { id: "blog", label: "blog" },
   { id: "contact", label: "contact" },
 ] as const;
@@ -236,3 +237,139 @@ export const achievements = [
   { title: "Poster Presentation Runner-up", kind: "Research", icon: "medal" },
   { title: "NSS Volunteer", kind: "Community", icon: "heart" },
 ] as const;
+
+/**
+ * Freelance section. Everything a potential client reads lives here.
+ * There are deliberately no prices: those are discussed one-to-one.
+ * `proof` names must match a project `name` above, or be a { label, href }.
+ */
+export const freelance = {
+  badge: "Taking freelance projects · evenings & weekends",
+  title: "Let's build something together",
+  intro:
+    "Have an idea for an app, a business that needs a website, or a product that needs an AI feature or proper tests? Alongside my full-time role, I take on a small number of freelance projects and treat each one like production work.",
+  availability:
+    "I work on freelance projects in the evenings and on weekends, and take on only a few at a time so each one gets proper attention. Timelines are planned around that from the first conversation.",
+  services: [
+    {
+      icon: "web",
+      title: "Websites & web apps",
+      description:
+        "Fast, responsive websites and full-stack web apps: from a portfolio or business site to a complete product with logins, dashboards and a database.",
+      includes: [
+        "Portfolio, business and landing-page websites",
+        "Full-stack web apps with user accounts and dashboards",
+        "Looks right on mobile, tablet and desktop",
+        "Deployed live on your own domain",
+      ],
+      stack: ["React", "Next.js", "Node.js", "Tailwind CSS", "MongoDB"],
+      proof: [{ label: "This portfolio", href: "/#top" }, "ResumeRadar", "GitPulse"],
+    },
+    {
+      icon: "ai",
+      title: "AI / LLM features",
+      description:
+        "Practical AI built into your product: chatbots that answer from your own documents, tools that read and summarise text, and smart features added to an app you already have.",
+      includes: [
+        "Chatbots that answer from your PDFs or docs (RAG)",
+        "Document, résumé and text-analysis tools",
+        "LLM features added to an existing app",
+        "Prompts that return reliable, structured results",
+      ],
+      stack: ["Python", "FastAPI", "Groq / Llama", "ChromaDB", "Node.js"],
+      proof: ["RAG Chatbot", "ResumeRadar", "Job Post Analyzer"],
+    },
+    {
+      icon: "api",
+      title: "APIs & backend",
+      description:
+        "Secure, well-structured backends for web and mobile apps: REST APIs, databases, authentication and connections to the services your product depends on.",
+      includes: [
+        "REST API design and development",
+        "Database design with MongoDB or PostgreSQL",
+        "Sign-up, login and protected routes with JWT",
+        "Integrations with third-party services and APIs",
+      ],
+      stack: ["Node.js", "Express", "TypeScript", "FastAPI", "PostgreSQL"],
+      proof: ["ResumeRadar", "RAG Chatbot"],
+    },
+    {
+      icon: "test",
+      title: "Testing & automation",
+      description:
+        "Know your app works before your users find out it doesn't: automated end-to-end tests, API test collections and clear bug reports your developers can act on.",
+      includes: [
+        "Cypress end-to-end test suites",
+        "Postman API test collections",
+        "Written test cases for your features",
+        "Bug reports with clear steps to reproduce",
+      ],
+      stack: ["Cypress", "Postman", "JavaScript", "GitHub Actions"],
+      proof: [
+        { label: "ResumeRadar's 94-test Cypress suite", href: "/blog/resumeradar-llm-features-mern" },
+      ],
+    },
+  ],
+  process: [
+    {
+      title: "Tell me about it",
+      text: "Email me or message me on LinkedIn with what you'd like built. A rough idea is enough to start.",
+    },
+    {
+      title: "A quick call",
+      text: "We talk through your goals, must-have features, deadline and budget. Pricing is discussed one-to-one, based on your project.",
+    },
+    {
+      title: "A clear plan",
+      text: "You get a written plan with features, milestones and a timeline, so we both know exactly what's being built before work starts.",
+    },
+    {
+      title: "Build & share progress",
+      text: "I build in milestones and share regular updates with a live preview link, so you can give feedback as it takes shape.",
+    },
+    {
+      title: "Test, launch & hand over",
+      text: "Everything is tested before launch. I deploy it, hand over the code and walk you through how it works.",
+    },
+  ],
+  promises: [
+    { title: "You own it", text: "The complete source code is yours, in your own GitHub account." },
+    { title: "No surprises", text: "Scope, timeline and price are agreed in writing before work begins." },
+    { title: "Tested, not just built", text: "Testing is part of my day job, so it's part of every project." },
+    { title: "Plain-language updates", text: "Regular progress updates you can follow without a technical background." },
+    { title: "Documented", text: "A clear README explaining how to run, update and deploy what I built." },
+  ],
+  goodFit: [
+    "Founders and startups building a first version (MVP)",
+    "Small businesses that need a website or an internal tool",
+    "Students and professionals who want a portfolio site",
+    "Teams that need tests or an extra pair of hands on an existing app",
+  ],
+  faqs: [
+    {
+      q: "How much will it cost?",
+      a: "Every project is different, so there's no fixed price list. Once I understand what you need, I'll share a clear quote, and we agree on it before any work begins.",
+    },
+    {
+      q: "How long will it take?",
+      a: "It depends on the size of the project. Because I work on freelance projects in the evenings and on weekends, I'll give you a realistic timeline up front and keep you posted if anything changes.",
+    },
+    {
+      q: "Can you work on an app I already have?",
+      a: "Yes. I can add features, fix bugs, write tests, or build an AI feature into an existing app, as long as I can access the code.",
+    },
+    {
+      q: "Do we need to meet in person?",
+      a: "No. Everything works remotely over email, calls and shared preview links, so location doesn't matter. I'm in Pune (IST) if meeting in person helps.",
+    },
+  ],
+  brief: [
+    "What you'd like built, in a few lines",
+    "Who it's for and what it should help with",
+    "Any deadline you're working towards",
+    "Links or examples of things you like",
+  ],
+  emailSubject: "Freelance project enquiry",
+  emailBody:
+    "Hi Vaishnavi,\n\nWhat I'd like built:\n\nWho it's for:\n\nDeadline (if any):\n\nLinks or examples:\n\nThanks,\n",
+} as const;

@@ -4,6 +4,7 @@ import { Contact } from "@/components/site/contact";
 import { Experience } from "@/components/site/experience";
 import { Faq } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
+import { Freelance } from "@/components/site/freelance";
 import { GithubStats } from "@/components/site/github-stats";
 import { Guestbook } from "@/components/site/guestbook";
 import { Hero } from "@/components/site/hero";
@@ -38,6 +39,7 @@ export default async function Home() {
         <Skills />
         <GithubStats data={github} />
         <About />
+        <Freelance />
         <BlogTeaser posts={posts} />
         {showGuestbook ? <Guestbook setupHint={isDev} /> : null}
         <Faq />
