@@ -4,13 +4,11 @@ import {
   Check,
   Globe,
   Handshake,
-  Mail,
   Server,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { freelance, profile, projects } from "@/lib/data";
-import { Linkedin } from "./brand-icons";
 import { Chip, SectionHeading } from "./section-heading";
 
 const icons = { web: Globe, ai: Sparkles, api: Server, test: ShieldCheck } as const;
@@ -23,8 +21,6 @@ function resolveProof(p: Proof) {
   const project = projects.find((x) => x.name === p);
   return { label: p, href: project ? (project.live ?? project.repo) : profile.links.github };
 }
-
-const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(freelance.emailSubject)}&body=${encodeURIComponent(freelance.emailBody)}`;
 
 export function Freelance() {
   return (
@@ -47,7 +43,8 @@ export function Freelance() {
         </div>
         <a
           className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-lg border border-border px-4 font-mono text-[13px] transition-colors hover:border-signal/60 hover:text-signal sm:self-center"
-          href="#hire"
+          data-contact-topic="freelance"
+          href="#contact"
         >
           start a project <ArrowDown className="size-3.5" />
         </a>
@@ -182,53 +179,25 @@ export function Freelance() {
         ))}
       </dl>
 
-      {/* Call to action */}
+      {/* Call to action: hands over to the one contact form on the page. */}
       <div
-        className="mt-16 overflow-hidden rounded-2xl border border-signal/30 bg-gradient-to-br from-signal/[0.08] via-card to-card p-6 sm:p-10"
+        className="mt-16 flex flex-col gap-6 rounded-2xl border border-signal/30 bg-gradient-to-br from-signal/[0.08] via-card to-card p-6 sm:p-10 md:flex-row md:items-center md:justify-between"
         data-reveal
-        id="hire"
       >
-        <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div>
-            <h3 className="font-semibold text-2xl tracking-tight sm:text-3xl">Have a project in mind?</h3>
-            <p className="mt-3 max-w-xl text-muted-foreground leading-relaxed">
-              Tell me about it. Even a rough idea is enough. I&apos;ll reply with questions or next
-              steps, and we&apos;ll take it from there. Pricing is something we discuss together once I
-              understand what you need.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-signal px-5 font-medium text-primary-foreground transition-opacity hover:opacity-90"
-                href={mailto}
-              >
-                <Mail className="size-4" /> Email me about a project
-              </a>
-              <a
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-border px-5 font-medium transition-colors hover:border-signal/60 hover:text-signal"
-                href={profile.links.linkedin}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Linkedin className="size-4" /> Message on LinkedIn
-              </a>
-            </div>
-            <p className="mt-4 break-all font-mono text-[12px] text-zinc-500">{profile.email}</p>
-          </div>
-
-          <div className="rounded-xl border border-border bg-background/60 p-5">
-            <p className="mb-3 font-mono text-[12px] text-muted-foreground">
-              for a quick, useful reply, include:
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              {freelance.brief.map((b) => (
-                <li className="flex gap-2.5" key={b}>
-                  <Check className="mt-0.5 size-4 shrink-0 text-signal" />
-                  <span className="text-zinc-300">{b}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <h3 className="font-semibold text-2xl tracking-tight sm:text-3xl">Have a project in mind?</h3>
+          <p className="mt-3 max-w-xl text-muted-foreground leading-relaxed">
+            Tell me about it. Even a rough idea is enough. I&apos;ll reply with questions or next
+            steps, and pricing is something we discuss together once I understand what you need.
+          </p>
         </div>
+        <a
+          className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-lg bg-signal px-5 font-medium text-primary-foreground transition-opacity hover:opacity-90 md:self-center"
+          data-contact-topic="freelance"
+          href="#contact"
+        >
+          Start a project <ArrowDown className="size-4" />
+        </a>
       </div>
     </section>
   );

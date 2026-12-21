@@ -2,19 +2,29 @@
 
 import {
   ArrowUpRight,
+  Check,
   FileText,
   Loader2,
   Mail,
   Send,
 } from "lucide-react";
-import { Github, Linkedin } from "./brand-icons";
-import { type FormEvent, useState } from "react";
+import { Github, Linkedin, Medium } from "./brand-icons";
+import { type FormEvent, useEffect, useState } from "react";
 import CopyConfirm from "@/components/watermelon/copy-confirm";
 import { FloatingInput } from "@/components/watermelon/floating-input";
-import { profile } from "@/lib/data";
+import { freelance, profile } from "@/lib/data";
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; note?: string };
+
+const TOPICS = {
+  hiring: "Job opportunity",
+  freelance: "Freelance project",
+  other: "Something else",
+} as const;
+type Topic = keyof typeof TOPICS;
+const isTopic = (v: string | undefined): v is Topic => !!v && v in TOPICS;
 
 /**
  * Sends through Web3Forms when NEXT_PUBLIC_WEB3FORMS_KEY is set (free key
@@ -28,6 +38,19 @@ export function Contact() {
   const [message, setMessage] = useState("");
   // Bumped after a send so the floating-label inputs remount empty.
   const [formKey, setFormKey] = useState(0);
+  const [topic, setTopic] = useState<Topic>("hiring");
+
+  // Buttons elsewhere on the page (e.g. "Start a project") carry
+  // data-contact-topic, so the form arrives with the right topic selected.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element).closest?.<HTMLElement>("[data-contact-topic]");
+      const value = el?.dataset.contactTopic;
+      if (isTopic(value)) setTopic(value);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,7 +58,7 @@ export function Contact() {
     const data = new FormData(form);
     const name = String(data.get("name") ?? "");
     const email = String(data.get("email") ?? "");
-    const subject = String(data.get("subject") ?? "") || `Hello from ${name}`;
+    const subject = `${TOPICS[topic]}: ${String(data.get("subject") ?? "") || `hello from ${name}`}`;
     const body = String(data.get("message") ?? "");
 
     if (!WEB3FORMS_KEY) {
@@ -76,13 +99,14 @@ export function Contact() {
   const links = [
     { label: "GitHub", href: profile.links.github, icon: Github, note: `@${profile.githubUser}` },
     { label: "LinkedIn", href: profile.links.linkedin, icon: Linkedin, note: "vaishnavi-pujari" },
+    { label: "Medium", href: profile.links.medium, icon: Medium, note: `@${profile.mediumUser}` },
     { label: "Resume", href: profile.resume, icon: FileText, note: "PDF · 1 page" },
   ];
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8" id="contact">
       <SectionHeading
-        intro="Hiring for a backend or full-stack role, or have something you'd like built? Open a ticket or email me directly."
+        intro="Hiring for a backend or full-stack role, or have a project you'd like built? This is the one place to reach me: open a ticket, or email me directly."
         path="contact"
         title="Open a ticket"
       />
@@ -133,9 +157,30 @@ export function Contact() {
           data-reveal-delay={100}
           onSubmit={onSubmit}
         >
-          <p className="mb-6 font-mono text-[12px] text-muted-foreground">
+          <p className="mb-4 font-mono text-[12px] text-muted-foreground">
             $ ticket --new
           </p>
+          <fieldset className="mb-6">
+            <legend className="mb-2.5 text-muted-foreground text-sm">What&apos;s this about?</legend>
+            <div className="flex flex-wrap gap-2">
+              {(Object.keys(TOPICS) as Topic[]).map((t) => (
+                <button
+                  aria-pressed={topic === t}
+                  className={cn(
+                    "h-9 rounded-lg border px-3.5 font-mono text-[12.5px] transition-colors",
+                    topic === t
+                      ? "border-signal/60 bg-signal/10 text-signal"
+                      : "border-border text-muted-foreground hover:border-zinc-500 hover:text-foreground"
+                  )}
+                  key={t}
+                  onClick={() => setTopic(t)}
+                  type="button"
+                >
+                  {TOPICS[t]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
           <div className="grid gap-5 sm:grid-cols-2" key={formKey}>
             <FloatingInput autoComplete="name" label="Your name" name="name" required />
             <FloatingInput autoComplete="email" label="Email" name="email" required type="email" />
@@ -162,6 +207,21 @@ export function Contact() {
               {message.length}/2000
             </span>
           </div>
+          {topic === "freelance" ? (
+            <div className="mt-4 rounded-lg border border-border bg-background/60 p-4">
+              <p className="mb-2.5 font-mono text-[12px] text-muted-foreground">
+                for a quick, useful reply, include:
+              </p>
+              <ul className="grid gap-2 text-sm sm:grid-cols-2">
+                {freelance.brief.map((b) => (
+                  <li className="flex gap-2" key={b}>
+                    <Check className="mt-0.5 size-4 shrink-0 text-signal" />
+                    <span className="text-zinc-300">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {/* Honeypot for bots. */}
           <input aria-hidden="true" className="hidden" name="botcheck" tabIndex={-1} type="checkbox" />
 

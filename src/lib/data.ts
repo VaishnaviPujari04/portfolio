@@ -18,11 +18,14 @@ export const profile = {
   email: "vaishnavipujari2712@gmail.com",
   resume: "/Vaishnavi_Pujari_Resume.pdf",
   githubUser: "VaishnaviPujari04",
+  /** Medium username (after the @). Your stories are listed with the blog. */
+  mediumUser: "vaishnavipujari2712",
   /** Repos left out of the live GitHub section. */
   hiddenRepos: ["Mess-Management-System"],
   links: {
     github: "https://github.com/VaishnaviPujari04",
     linkedin: "https://www.linkedin.com/in/vaishnavi-pujari-35b792228/",
+    medium: "https://medium.com/@vaishnavipujari2712",
   },
 } as const;
 
@@ -54,11 +57,11 @@ export const experience: Experience[] = [
     period: "Sep 2026 — Present",
     current: true,
     points: [
-      "Build and test backend APIs and microservices in TypeScript and Node.js; contribute to EV platform features and payment workflows.",
-      "Support React Native / Expo mobile apps and work with IoT data technologies including Kafka, MQTT and Supabase.",
-      "Contribute to database design and DevOps workflows with PostgreSQL/TimescaleDB, GitHub, Docker and AWS EC2; develop Cypress end-to-end tests for the console.",
+      "Build and test backend APIs and microservices in TypeScript and Node.js; contribute to EV platform features and payment workflows, and support the React Native / Expo mobile apps.",
+      "Contribute to database design with PostgreSQL/TimescaleDB and DevOps workflows on AWS EC2; develop Cypress end-to-end tests for the console.",
+      "Gaining hands-on experience with event-driven IoT data using Kafka and MQTT, Supabase, Docker containers and CI/CD pipelines with GitHub Actions.",
     ],
-    tags: ["TypeScript", "Node.js", "React Native", "Kafka", "MQTT", "PostgreSQL", "Docker", "Cypress"],
+    tags: ["TypeScript", "Node.js", "React Native", "Kafka", "MQTT", "Supabase", "PostgreSQL", "Docker", "CI/CD", "Cypress"],
   },
   {
     role: "Revenue Optimization Analyst (Intern)",
@@ -194,8 +197,9 @@ export const skillGroups = [
   { label: "Backend", items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "Postman"] },
   { label: "Frontend", items: ["React.js", "React Native / Expo", "Vite", "Tailwind CSS"] },
   { label: "Databases", items: ["MongoDB", "MySQL", "PostgreSQL", "Supabase", "ChromaDB"] },
-  { label: "Cloud & DevOps", items: ["AWS EC2", "Docker", "GitHub Actions"] },
-  { label: "Tools", items: ["Git", "GitHub", "Cypress", "Kafka", "MQTT", "Groq API"] },
+  { label: "Cloud & DevOps", items: ["AWS EC2", "Docker", "CI/CD pipelines", "GitHub Actions"] },
+  { label: "Messaging & IoT", items: ["Apache Kafka", "MQTT"] },
+  { label: "Tools", items: ["Git", "GitHub", "Cypress", "Groq API"] },
 ] as const;
 
 /**
@@ -230,13 +234,6 @@ export const education = [
     period: "2020 — 2023",
   },
 ];
-
-export const achievements = [
-  { title: "Zonal Women's Chess Winner", kind: "Sport", icon: "trophy" },
-  { title: "RIT Hackathon Participant", kind: "Engineering", icon: "code" },
-  { title: "Poster Presentation Runner-up", kind: "Research", icon: "medal" },
-  { title: "NSS Volunteer", kind: "Community", icon: "heart" },
-] as const;
 
 /**
  * Freelance section. Everything a potential client reads lives here.
@@ -313,7 +310,7 @@ export const freelance = {
   process: [
     {
       title: "Tell me about it",
-      text: "Email me or message me on LinkedIn with what you'd like built. A rough idea is enough to start.",
+      text: "Send me a message through the contact form below, by email or on LinkedIn. A rough idea is enough to start.",
     },
     {
       title: "A quick call",
@@ -369,7 +366,4 @@ export const freelance = {
     "Any deadline you're working towards",
     "Links or examples of things you like",
   ],
-  emailSubject: "Freelance project enquiry",
-  emailBody:
-    "Hi Vaishnavi,\n\nWhat I'd like built:\n\nWho it's for:\n\nDeadline (if any):\n\nLinks or examples:\n\nThanks,\n",
 } as const;

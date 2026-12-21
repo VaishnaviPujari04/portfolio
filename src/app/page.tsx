@@ -17,12 +17,14 @@ import { cacheLife } from "next/cache";
 import { getPosts } from "@/lib/blog";
 import { getGithubSummary } from "@/lib/github";
 import { guestbookConfigured } from "@/lib/guestbook";
+import { getMediumPosts } from "@/lib/medium";
+import { mergeWriting } from "@/lib/writing";
 
 export default async function Home() {
   // Static page, re-rendered at most hourly so GitHub numbers stay fresh.
   "use cache";
   cacheLife("hours");
-  const [github, posts] = await Promise.all([getGithubSummary(), getPosts()]);
+  const [github, posts, medium] = await Promise.all([getGithubSummary(), getPosts(), getMediumPosts()]);
   const isDev = process.env.NODE_ENV === "development";
   // Hide the guestbook in production until Supabase is configured.
   const showGuestbook = guestbookConfigured() || isDev;
@@ -40,7 +42,7 @@ export default async function Home() {
         <GithubStats data={github} />
         <About />
         <Freelance />
-        <BlogTeaser posts={posts} />
+        <BlogTeaser items={mergeWriting(posts, medium)} />
         {showGuestbook ? <Guestbook setupHint={isDev} /> : null}
         <Faq />
         <Contact />

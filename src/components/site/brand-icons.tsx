@@ -17,3 +17,13 @@ export function Linkedin({ size = 16, ...props }: Props) {
     </svg>
   );
 }
+
+export function Medium({ size = 16, ...props }: Props) {
+  return (
+    <svg aria-hidden="true" fill="currentColor" height={size} viewBox="0 0 24 24" width={size} {...props}>
+      <ellipse cx="6.8" cy="12" rx="6.8" ry="6.9" />
+      <ellipse cx="17.6" cy="12" rx="3.4" ry="6.5" />
+      <ellipse cx="22.6" cy="12" rx="1.3" ry="5.8" />
+    </svg>
+  );
+}
