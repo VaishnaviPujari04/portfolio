@@ -59,15 +59,18 @@ every entry before it appears, change the column default to `false`.
 
 ## Blog
 
-Posts are Markdown files in `content/blog/`. Copy `content/blog/_template.md` to
-`content/blog/your-slug.md`, fill in the front matter (title, date, summary, tags)
-and write. Files starting with `_` are ignored. Posts appear at `/blog/your-slug`,
-on `/blog`, and the newest three on the home page.
+The blog lists your **Medium** stories. They're read from your public Medium feed
+(`profile.mediumUser` in `src/lib/data.ts`) and refreshed at most hourly, so a new
+story appears on the site without any change here. To leave a story off the site,
+add its exact title to `profile.mediumHidden`. If Medium can't be reached during a
+build, the saved copy in `src/lib/medium.ts` is shown instead.
 
-The site also serves `/rss.xml`, `/sitemap.xml` and `/robots.txt`, and each post
-gets a canonical URL and share-preview tags. Set `NEXT_PUBLIC_SITE_URL` once you
-have a custom domain so those links point to it. When you cross-post to Dev.to or
-Hashnode, set the canonical URL to the post's address here.
+You can still publish a post on the site itself: copy `content/blog/_template.md` to
+`content/blog/your-slug.md` and write. It appears at `/blog/your-slug`, mixed in with
+the Medium stories by date. Files starting with `_` are ignored.
+
+The site also serves `/sitemap.xml` and `/robots.txt`. Set `NEXT_PUBLIC_SITE_URL`
+once you have a custom domain so those links point to it.
 
 ## Contact form
 

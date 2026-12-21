@@ -64,7 +64,7 @@ export function EmptyPosts() {
       <p className="text-muted-foreground">$ ls ~/blog</p>
       <p className="mt-2 text-zinc-300">0 posts</p>
       <p className="mt-4 font-sans text-[15px] text-muted-foreground">
-        No posts yet. Notes on APIs, testing and building with LLMs will land here.
+        No posts yet. New stories from Medium will show up here.
       </p>
     </div>
   );
@@ -99,11 +99,11 @@ export function BlogTeaser({ items }: { items: WritingItem[] }) {
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <SectionHeading
           className="mb-0"
-          intro="Write-ups on what I build and what I learn along the way, here and on Medium."
+          intro="Stories I've published on Medium about code, habits and what I learn along the way."
           path="blog"
           title="Writing"
         />
-        <WritingLinks showAll={items.length > 0} />
+        <WritingLinks showAll={items.length > 4} />
       </div>
       <div className="mt-10">
         {items.length > 0 ? <PostList items={items.slice(0, 4)} /> : <EmptyPosts />}

@@ -92,10 +92,17 @@ export function parseMediumFeed(xml: string): MediumPost[] {
     .filter((p) => p.title && /^https:\/\/medium\.com\//.test(p.url) && p.date);
 }
 
-/** Your Medium stories, newest first. Re-checked at most hourly. */
+const hidden = new Set<string>(profile.mediumHidden);
+
+/** Your Medium stories, newest first, minus any listed in mediumHidden. */
 export async function getMediumPosts(): Promise<MediumPost[]> {
   "use cache";
   cacheLife("hours");
+  return (await fetchMediumPosts()).filter((p) => !hidden.has(p.title));
+}
+
+/** Live feed, re-checked at most hourly; the snapshot if Medium is unreachable. */
+async function fetchMediumPosts(): Promise<MediumPost[]> {
   if (!profile.mediumUser) return [];
   try {
     const res = await fetch(`https://medium.com/feed/@${profile.mediumUser}`, {

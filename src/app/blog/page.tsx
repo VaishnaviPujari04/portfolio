@@ -10,7 +10,7 @@ import { mergeWriting } from "@/lib/writing";
 
 export const metadata: Metadata = {
   title: "Blog · Vaishnavi Pujari",
-  description: "Notes on APIs, testing and building with LLMs.",
+  description: "Stories by Vaishnavi Pujari on Medium.",
 };
 
 export default async function BlogIndex() {
@@ -27,7 +27,7 @@ export default async function BlogIndex() {
         <h1 className="font-semibold text-4xl tracking-tight">Writing</h1>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-muted-foreground">
-            Notes on APIs, testing and building with LLMs, plus essays on Medium.
+            Stories I&apos;ve published on Medium. New ones show up here automatically.
           </p>
           <WritingLinks showAll={false} />
         </div>

@@ -16,9 +16,6 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: {
-    types: { "application/rss+xml": [{ url: "/rss.xml", title: "Vaishnavi Pujari · Blog" }] },
-  },
   title: "Vaishnavi Pujari · Software Developer",
   description:
     "Software developer in Pune building REST APIs, full-stack apps and LLM features with TypeScript, Node.js, React and Python. Available for freelance projects.",

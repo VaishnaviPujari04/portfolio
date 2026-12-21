@@ -20,6 +20,8 @@ export const profile = {
   githubUser: "VaishnaviPujari04",
   /** Medium username (after the @). Your stories are listed with the blog. */
   mediumUser: "vaishnavipujari2712",
+  /** Medium stories to leave off the site, by exact title. */
+  mediumHidden: ["Up Coming Programming Languages"],
   /** Repos left out of the live GitHub section. */
   hiddenRepos: ["Mess-Management-System"],
   links: {
@@ -303,7 +305,10 @@ export const freelance = {
       ],
       stack: ["Cypress", "Postman", "JavaScript", "GitHub Actions"],
       proof: [
-        { label: "ResumeRadar's 94-test Cypress suite", href: "/blog/resumeradar-llm-features-mern" },
+        {
+          label: "ResumeRadar's 94-test Cypress suite",
+          href: "https://github.com/VaishnaviPujari04/ResumeRadar/tree/main/cypress/e2e",
+        },
       ],
     },
   ],
