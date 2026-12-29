@@ -181,11 +181,12 @@ export function Contact() {
               ))}
             </div>
           </fieldset>
-          <div className="grid gap-5 sm:grid-cols-2" key={formKey}>
+          {/* Distinct keys: siblings sharing one key leave a stale copy behind on reset. */}
+          <div className="grid gap-5 sm:grid-cols-2" key={`who-${formKey}`}>
             <FloatingInput autoComplete="name" label="Your name" name="name" required />
             <FloatingInput autoComplete="email" label="Email" name="email" required type="email" />
           </div>
-          <div className="mt-5" key={formKey}>
+          <div className="mt-5" key={`subject-${formKey}`}>
             <FloatingInput label="Subject" name="subject" />
           </div>
           <div className="relative mt-5">
