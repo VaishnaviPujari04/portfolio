@@ -1,4 +1,4 @@
-# vaishnavi.dev — portfolio
+# vaishnavi.dev - portfolio
 
 Dark, terminal-styled portfolio for Vaishnavi Pujari.
 
